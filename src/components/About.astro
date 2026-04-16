@@ -1,0 +1,54 @@
+---
+import { siteConfig } from '../../content.config';
+---
+
+<section class="section" style="background: #fff;">
+  <div class="container">
+    <div class="about-grid">
+      <!-- Image -->
+      <div class="about-image">
+        <img
+          src={`/images/${siteConfig.heroFile}`}
+          alt={`${siteConfig.businessName} team`}
+          loading="lazy"
+        />
+      </div>
+
+      <!-- Content -->
+      <div class="about-content">
+        <p class="section-label">About us</p>
+        <h2 class="section-title">Why choose {siteConfig.businessName}?</h2>
+        <p class="section-subtitle">
+          {siteConfig.description}
+        </p>
+        <p class="section-subtitle" style="margin-top: 16px;">
+          We serve {siteConfig.serviceArea} and take pride in building lasting relationships with our clients.
+          When you work with us, you get a team that shows up on time, does the job right, and stands behind their work.
+        </p>
+
+        <div class="about-stats">
+          <div>
+            <div class="stat-number">10+</div>
+            <div class="stat-label">Years in business</div>
+          </div>
+          <div>
+            <div class="stat-number">500+</div>
+            <div class="stat-label">Happy customers</div>
+          </div>
+          <div>
+            <div class="stat-number">100%</div>
+            <div class="stat-label">Satisfaction guarantee</div>
+          </div>
+          <div>
+            <div class="stat-number">5★</div>
+            <div class="stat-label">Average rating</div>
+          </div>
+        </div>
+
+        <div style="margin-top: 36px;">
+          <a href="/contact" class="btn btn-primary">Get in touch</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { siteConfig } from '../../content.config';
+---
+
+<Base title="Services">
+  <Nav />
+  <main>
+    <!-- Page hero -->
+    <section class="page-hero">
+      <div class="container">
+        <p class="section-label" style="color: rgba(255,255,255,0.6);">What we offer</p>
+        <h1>Our Services</h1>
+        <p>Professional, reliable work you can count on.</p>
+      </div>
+    </section>
+
+    <!-- Services full list -->
+    <section class="section">
+      <div class="container">
+        <div class="services-grid">
+          {siteConfig.services.map((service) => (
+            <div class="service-card">
+              <h3>{service.name}</h3>
+              <p>{service.description}</p>
+              <div style="margin-top: 20px;">
+                <a href="/contact" class="btn btn-outline" style="font-size: 14px; padding: 10px 20px;">
+                  Get a quote →
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-strip">
+      <div class="container">
+        <h2>Not sure what you need?</h2>
+        <p>Give us a call — we'll walk you through the right options.</p>
+        <a href={`tel:${siteConfig.phone}`} class="btn btn-ghost">
+          {siteConfig.phone}
+        </a>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>

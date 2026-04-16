@@ -1,0 +1,117 @@
+---
+import { siteConfig } from '../../content.config';
+---
+
+<section class="section" style="background: var(--surface);" id="contact">
+  <div class="container">
+    <div style="text-align: center; margin-bottom: 48px;">
+      <p class="section-label">Get in touch</p>
+      <h2 class="section-title">Contact Us</h2>
+      <p class="section-subtitle" style="margin: 0 auto;">
+        Ready to get started? Reach out and we'll get back to you within one business day.
+      </p>
+    </div>
+
+    <div class="contact-grid">
+      <!-- Contact info -->
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-item-icon">
+            <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.18h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.18 6.18l1.27-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="contact-item-label">Phone</div>
+            <a href={`tel:${siteConfig.phone}`} class="contact-item-value">{siteConfig.phone}</a>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-item-icon">
+            <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+              <polyline points="22,6 12,13 2,6"/>
+            </svg>
+          </div>
+          <div>
+            <div class="contact-item-label">Email</div>
+            <a href={`mailto:${siteConfig.email}`} class="contact-item-value">{siteConfig.email}</a>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-item-icon">
+            <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+          </div>
+          <div>
+            <div class="contact-item-label">Address</div>
+            <div class="contact-item-value">
+              {siteConfig.address}<br />
+              {siteConfig.city}, {siteConfig.state} {siteConfig.zip}
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-item-icon">
+            <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <div>
+            <div class="contact-item-label">Service Area</div>
+            <div class="contact-item-value">{siteConfig.serviceArea}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact form -->
+      <!--
+        To wire up: replace action with your Formspree endpoint, e.g.:
+        action="https://formspree.io/f/YOUR_FORM_ID"
+        Or use Netlify Forms, etc.
+      -->
+      <form
+        class="contact-form card"
+        action={`mailto:${siteConfig.email}`}
+        method="POST"
+        enctype="text/plain"
+      >
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div class="form-group">
+            <label class="form-label" for="fname">First name</label>
+            <input class="form-input" type="text" id="fname" name="first_name" required placeholder="Jane" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="lname">Last name</label>
+            <input class="form-input" type="text" id="lname" name="last_name" required placeholder="Smith" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="email">Email</label>
+          <input class="form-input" type="email" id="email" name="email" required placeholder="jane@example.com" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="phone">Phone</label>
+          <input class="form-input" type="tel" id="phone" name="phone" placeholder="(555) 000-0000" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="message">How can we help?</label>
+          <textarea class="form-textarea" id="message" name="message" required placeholder="Tell us about your project..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+          Send Message
+        </button>
+      </form>
+    </div>
+  </div>
+</section>

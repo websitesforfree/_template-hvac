@@ -1,0 +1,39 @@
+---
+import { siteConfig } from '../../content.config';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = siteConfig.businessName,
+  description = siteConfig.description,
+} = Astro.props;
+
+const fullTitle = title === siteConfig.businessName
+  ? `${siteConfig.businessName} — ${siteConfig.tagline}`
+  : `${title} | ${siteConfig.businessName}`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{fullTitle}</title>
+
+    <!-- Favicon placeholder -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Primary color CSS variable injected from content.config.ts -->
+    <style define:vars={{ primaryColor: siteConfig.primaryColor }}>
+      :root { --primary: var(--primaryColor); }
+    </style>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

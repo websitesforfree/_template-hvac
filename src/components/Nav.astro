@@ -1,0 +1,71 @@
+---
+import { siteConfig } from '../../content.config';
+
+const navLinks = [
+  { href: '/',          label: 'Home' },
+  { href: '/services',  label: 'Services' },
+  { href: '/about',     label: 'About' },
+  { href: '/contact',   label: 'Contact' },
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<nav class="nav">
+  <div class="container">
+    <div class="nav-inner">
+      <!-- Logo -->
+      <a href="/" class="nav-logo">
+        {siteConfig.logoFile ? (
+          <img src={`/images/${siteConfig.logoFile}`} alt={siteConfig.businessName} />
+        ) : (
+          siteConfig.businessName
+        )}
+      </a>
+
+      <!-- Mobile toggle -->
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- Links -->
+      <ul class="nav-links" id="nav-links">
+        {navLinks.map(({ href, label }) => (
+          <li>
+            <a
+              href={href}
+              aria-current={currentPath === href || (href !== '/' && currentPath.startsWith(href)) ? 'page' : undefined}
+            >
+              {label}
+            </a>
+          </li>
+        ))}
+        <li class="nav-cta">
+          <a href={`tel:${siteConfig.phone}`} class="btn btn-primary">
+            {siteConfig.phone}
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<script>
+  const toggle = document.getElementById('nav-toggle');
+  const links  = document.getElementById('nav-links');
+
+  toggle?.addEventListener('click', () => {
+    const open = links?.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+
+  // Close on outside click
+  document.addEventListener('click', (e) => {
+    if (!toggle?.contains(e.target as Node) && !links?.contains(e.target as Node)) {
+      links?.classList.remove('open');
+      toggle?.setAttribute('aria-expanded', 'false');
+    }
+  });
+</script>
